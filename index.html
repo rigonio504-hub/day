@@ -110,6 +110,14 @@ header{padding:12px 0}
 #sheet .acts button{flex:1}
 #ios{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:min(calc(100% - 24px),488px);display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:22px;background:#2d313bf5;border:1px solid #ffffff1c;box-shadow:0 10px 30px #0006}
 #ios[hidden]{display:none}#ios div{flex:1}#ios b,#ios small{display:block}#ios svg{vertical-align:-3px}#iosx{width:40px;height:40px;padding:0;flex:none}
+/* низ экрана на iPhone: фон и меню до самого края */
+:root{padding:0;background:#2d313b}
+body{position:relative;background:transparent}
+main{padding-top:env(safe-area-inset-top,0px)}
+.bg,#snow,#leaf{bottom:auto;height:100vh;height:100lvh}
+#tabs{position:absolute;bottom:max(8px,calc(env(safe-area-inset-bottom,0px) - 14px))}
+#ios{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+@media (display-mode:standalone){html,body{height:100vh}}
 </style></head><body data-tab="day">
 <div id="sp"><div class="logo"><img src="logo.png" alt=""><i></i><u></u></div><p aria-label="EXORA"><span aria-hidden="true" style="--n:0">E</span><span aria-hidden="true" style="--n:1">X</span><span aria-hidden="true" style="--n:2">O</span><span aria-hidden="true" style="--n:3">R</span><span aria-hidden="true" style="--n:4">A</span></p><div class="bar"><b></b></div><output id="lp" aria-hidden="true">0%</output></div>
 <div class="bg" id="b0"></div><div class="bg" id="b1"></div><div class="bg" id="b2"></div><div class="bg" id="b3"></div>
@@ -146,7 +154,7 @@ const anim=(x=0,y=14,el=$('view'))=>{if(!matchMedia('(prefers-reduced-motion: re
 let season=-1;
 function setSeason(){const n=Math.floor((day.getMonth()+1)%12/3);if(n==season)return;season=n;
 for(let i=0;i<4;i++)$('b'+i).classList.toggle('on-s',i==n);
-$('snow').style.opacity=n?0:1;$('leaf').style.opacity=n?1:0}
+const bot=['#2d313b','#343b37','#2c5a45','#4a3520'][n];document.documentElement.style.backgroundColor=bot;document.querySelector('meta[name=theme-color]').content=bot;$('snow').style.opacity=n?0:1;$('leaf').style.opacity=n?1:0}
 const isLate=x=>{const t=new Date().toLocaleDateString('sv');return !x.d&&(key()<t||key()==t&&x.h<now())};
 const mark=()=>[...$('ul').children].forEach(li=>li.x&&li.classList.toggle('late',isLate(li.x)));
 $('pd').onclick=()=>{try{$('pd').showPicker()}catch(e){}};
